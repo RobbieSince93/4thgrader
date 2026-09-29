@@ -1,617 +1,557 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trailblazers — 4th Grade Basecamp</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Exam 2 Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
 <style>
-  :root{
-    --bg:#16262b;
-    --bg-deep:#0f1c20;
-    --paper:#f2ead9;
-    --paper-dim:#e7ddc4;
-    --ink:#28241c;
-    --ink-soft:#6b6152;
-    --line:#c9bc9c;
-    --gold:#d6a94a;
-    --good:#3f7a54;
-    --good-deep:#255837;
-    --bad:#b0402f;
-    --bad-deep:#7f2a1e;
-    --ela:#3f7a5a;
-    --ela-deep:#295239;
-    --math:#33628f;
-    --math-deep:#1f3f5c;
-    --science:#b8863e;
-    --science-deep:#7c5a26;
-    --social:#7a4a6d;
-    --social-deep:#502f47;
-    --radius:14px;
+/* Layout: one column workbench. Header with progress, tabs, chapter filter, then the active mode. Chapter colors are stain colors and tag cards by chapter. */
+:root {
+  --bg: #edf2f0;
+  --surface: #fafcfb;
+  --surface2: #e2ebe7;
+  --ink: #12261f;
+  --muted: #526860;
+  --line: #c9d8d2;
+  --accent: #1c5b8c;
+  --on-accent: #f4f9fc;
+  --good: #1c7548;
+  --good-bg: #d9f0e3;
+  --bad: #b0342c;
+  --bad-bg: #f8dfdc;
+  --c4: #0f766e;
+  --c5: #1d5f9e;
+  --c6: #a3306b;
+  --c7: #4d7c0f;
+  --f-display: 'Familjen Grotesk', system-ui, sans-serif;
+  --f-body: 'Public Sans', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1a16; --surface: #14241e; --surface2: #1c3129; --ink: #e4efe9; --muted: #95aca2;
+    --line: #2a4037; --accent: #79b8e6; --on-accent: #0b1a26; --good: #62d49b; --good-bg: #153826;
+    --bad: #f2897f; --bad-bg: #40201d; --c4: #4fd1c5; --c5: #7fb5ec; --c6: #f08cbc; --c7: #a3d65c;
+    color-scheme: dark;
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:
-      radial-gradient(ellipse at 20% -10%, #1d3238 0%, transparent 55%),
-      radial-gradient(ellipse at 100% 110%, #10262b 0%, transparent 50%),
-      var(--bg);
-    font-family:'Nunito',sans-serif;
-    color:var(--ink);
-    min-height:100vh;
-  }
-  h1,h2,h3,.hand{font-family:'Kalam',cursive;}
-  button{font-family:'Nunito',sans-serif;cursor:pointer;}
-  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px;}
+}
+:root[data-theme="dark"] {
+  --bg: #0d1a16; --surface: #14241e; --surface2: #1c3129; --ink: #e4efe9; --muted: #95aca2;
+  --line: #2a4037; --accent: #79b8e6; --on-accent: #0b1a26; --good: #62d49b; --good-bg: #153826;
+  --bad: #f2897f; --bad-bg: #40201d; --c4: #4fd1c5; --c5: #7fb5ec; --c6: #f08cbc; --c7: #a3d65c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+.app { max-width: 860px; margin: 0 auto; padding: 24px 16px 56px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+em.hook { display: block; margin-top: 10px; font-style: normal; font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
 
-  .topbar{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:16px;margin-bottom:28px;flex-wrap:wrap;
-  }
-  .brand{display:flex;align-items:center;gap:12px;}
-  .brand .mark{
-    width:46px;height:46px;border-radius:50%;
-    background:var(--paper);border:2px solid var(--gold);
-    display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
-  }
-  .brand h1{color:var(--paper);font-size:26px;margin:0;line-height:1;letter-spacing:.5px;}
-  .brand p{color:#9db3ac;margin:2px 0 0;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
-  .progress-chip{
-    display:flex;align-items:center;gap:10px;
-    background:var(--paper);border-radius:999px;padding:8px 16px 8px 10px;
-    border:1px solid var(--line);
-  }
-  .compass{width:26px;height:26px;flex-shrink:0;transition:transform .6s ease;}
-  @media (prefers-reduced-motion:reduce){.compass{transition:none;}}
-  .progress-chip .label{font-size:12px;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
-  .progress-chip .num{font-family:'Kalam',cursive;font-size:18px;color:var(--ink);}
+header { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; padding-bottom: 18px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 4px 0 2px; font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 7vw, 48px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); font-size: 15px; }
+.prog { min-width: 210px; flex: 0 1 260px; }
+.prog .row { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.prog .row b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; margin-top: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--good); }
 
-  .panel{
-    background:var(--paper);
-    border-radius:20px;
-    border:1px solid var(--line);
-    padding:28px;
-    position:relative;
-  }
-  .panel::before{
-    content:"";position:absolute;inset:8px;border:1px dashed var(--line);
-    border-radius:14px;pointer-events:none;opacity:.6;
-  }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab { padding: 10px 14px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; font-family: var(--f-display); font-weight: 500; font-size: 17px; color: var(--muted); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+.tab .n { margin-left: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--bad); }
 
-  /* MAP VIEW */
-  .map-intro{margin:0 0 22px;}
-  .map-intro h2{font-size:24px;margin:0 0 6px;}
-  .map-intro p{margin:0;color:var(--ink-soft);font-size:15px;max-width:60ch;}
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.chip small { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] small { color: var(--bg); opacity: .75; }
+.chip[aria-pressed="true"] .dot { outline: 2px solid var(--bg); }
+.d4 { background: var(--c4) !important; } .d5 { background: var(--c5) !important; } .d6 { background: var(--c6) !important; } .d7 { background: var(--c7) !important; }
 
-  .region-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:16px;margin-bottom:8px;
-  }
-  .region-card{
-    background:#fffdf7;border:1.5px solid var(--line);border-radius:16px;
-    padding:18px 16px;text-align:left;position:relative;overflow:hidden;
-    display:flex;flex-direction:column;gap:10px;transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .region-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px -12px rgba(0,0,0,.35);}
-  .region-card .stripe{position:absolute;top:0;left:0;right:0;height:6px;}
-  .region-card .icon-badge{
-    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-  }
-  .region-card h3{margin:0;font-size:19px;}
-  .region-card p.desc{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.4;min-height:38px;}
-  .region-card .stops-row{display:flex;align-items:center;gap:6px;margin-top:2px;}
-  .stop-dot{width:9px;height:9px;border-radius:50%;background:#d8cfb6;}
-  .stop-dot.done{background:var(--gold);}
-  .region-card .go{
-    margin-top:auto;align-self:flex-start;
-    border:none;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13px;
-    color:#fffdf7;
-  }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { padding: 6px 12px; border: 0; background: none; font-size: 14px; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.count { font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .tips{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line);}
-  .tips h3{margin:0 0 12px;font-size:16px;color:var(--ink);}
-  .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
-  .tip-card{background:var(--paper-dim);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.4;color:var(--ink);}
-  .tip-card b{display:block;font-family:'Kalam',cursive;font-size:14.5px;margin-bottom:3px;}
+.btn { padding: 10px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-weight: 600; font-size: 15px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.good { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.btn.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.btn.small { padding: 6px 12px; font-size: 14px; font-weight: 500; }
 
-  .reading{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line);}
-  .reading-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
-  .reading-head h3{margin:0;font-size:16px;color:var(--ink);}
-  .reading-head span{font-size:12px;color:var(--ink-soft);font-weight:700;}
-  .reading p.lead{margin:0 0 14px;font-size:13px;color:var(--ink-soft);max-width:62ch;}
-  .shelf-group{margin-bottom:16px;}
-  .shelf-group h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);font-family:'Nunito',sans-serif;font-weight:800;}
-  .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
-  .book-card{background:#fffdf7;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;}
-  .book-card.done{background:var(--paper-dim);border-color:var(--good);}
-  .book-check{
-    flex-shrink:0;width:20px;height:20px;border-radius:5px;border:2px solid var(--line);
-    background:#fffdf7;display:flex;align-items:center;justify-content:center;margin-top:2px;padding:0;
-  }
-  .book-check.checked{background:var(--good);border-color:var(--good);}
-  .book-body{flex:1;}
-  .book-card .title{font-family:'Kalam',cursive;font-size:15.5px;margin:0 0 1px;color:var(--ink);}
-  .book-card.done .title{text-decoration:line-through;color:var(--ink-soft);}
-  .book-card .author{font-size:12px;color:var(--ink-soft);margin:0 0 6px;font-weight:700;}
-  .book-card .hook{font-size:13px;line-height:1.4;color:var(--ink);margin:0;}
+.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; }
+.tag i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.pill { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.got { color: var(--good); border-color: var(--good); }
+.pill.miss { color: var(--bad); border-color: var(--bad); }
 
-  /* SUBJECT VIEW */
-  .back-btn{
-    background:none;border:1px solid var(--line);border-radius:999px;
-    padding:7px 14px;font-weight:700;font-size:13px;color:var(--ink-soft);margin-bottom:16px;
-  }
-  .subject-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
-  .subject-head .icon-badge{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .subject-head h2{margin:0;font-size:24px;}
-  .subject-head p{margin:2px 0 0;color:var(--ink-soft);font-size:14px;}
+.flip { display: block; position: relative; width: 100%; height: clamp(310px, 52vh, 410px); padding: 0; border: 0; background: none; text-align: left; perspective: 1400px; }
+.flip .inner { display: block; position: absolute; inset: 0; transition: transform .45s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.flip.is-flipped .inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px 22px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: auto; }
+.face.back { transform: rotateY(180deg); background: var(--surface2); }
+.face .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.face .q { font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 4.6vw, 30px); line-height: 1.18; letter-spacing: -.01em; margin: auto 0; text-wrap: balance; }
+.face .a { font-size: 17px; line-height: 1.55; margin: auto 0; }
+.face .hint { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+.keys { text-align: center; margin-top: 12px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 
-  .trail{margin-top:22px;position:relative;padding-left:6px;}
-  .trail-line{
-    position:absolute;left:23px;top:14px;bottom:14px;width:2px;
-    background-image:linear-gradient(var(--ink-soft) 60%, transparent 0%);
-    background-size:2px 10px;background-repeat:repeat-y;opacity:.4;
-  }
-  .stop-row{
-    position:relative;display:flex;align-items:flex-start;gap:16px;
-    padding:12px 4px;border-radius:12px;
-  }
-  .stop-node{
-    width:46px;height:46px;border-radius:50%;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
-    border:2.5px solid var(--line);background:#fffdf7;color:var(--ink-soft);z-index:1;
-  }
-  .stop-node.done{background:var(--gold);border-color:var(--gold);color:#fffdf7;}
-  .stop-body{flex:1;text-align:left;background:none;border:none;padding:6px 0;}
-  .stop-body h4{margin:0 0 3px;font-size:16.5px;font-family:'Kalam',cursive;color:var(--ink);}
-  .stop-body p{margin:0;font-size:13px;color:var(--ink-soft);}
-  .stop-row.active{background:var(--paper-dim);}
-  .stop-status{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft);align-self:center;flex-shrink:0;}
-  .stop-status.done{color:var(--good-deep);}
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+.panel h2 { margin: 0 0 6px; font-family: var(--f-display); font-size: 26px; line-height: 1.15; }
+.panel p { margin: 0 0 14px; color: var(--muted); max-width: 60ch; }
+.row-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.big { font-family: var(--f-display); font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 
-  /* LESSON / QUIZ */
-  .lesson-box{
-    margin-top:14px;background:#fffdf7;border:1.5px solid var(--line);border-radius:16px;padding:20px;
-  }
-  .lesson-box h4{margin:0 0 10px;font-size:18px;}
-  .lesson-box .blurb{font-size:14.5px;line-height:1.6;color:var(--ink);margin:0 0 16px;}
-  .start-quiz{
-    border:none;border-radius:999px;padding:10px 20px;font-weight:800;font-size:14px;color:#fffdf7;
-  }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+.qcard .qt { font-family: var(--f-display); font-weight: 700; font-size: clamp(21px, 4.4vw, 27px); line-height: 1.2; margin: 10px 0 18px; text-wrap: balance; }
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font-size: 16px; }
+.opt .l { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; font-family: var(--f-mono); font-size: 12px; background: var(--surface); }
+.opt:hover:not([disabled]) { border-color: var(--accent); }
+.opt.right { background: var(--good-bg); border-color: var(--good); }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+.opt.dim { opacity: .55; }
+.feed { margin-top: 16px; padding: 14px 16px; border-radius: 6px; background: var(--surface2); }
+.feed b.ok { color: var(--good); } .feed b.no { color: var(--bad); }
+.feed p { margin: 6px 0 0; }
 
-  .qcount{font-size:12px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
-  .qtext{font-size:17px;font-weight:700;margin:0 0 16px;line-height:1.45;}
-  .choices{display:grid;gap:10px;margin-bottom:14px;}
-  .choice{
-    text-align:left;background:#fffdf7;border:1.5px solid var(--line);border-radius:12px;
-    padding:11px 14px;font-size:14.5px;font-weight:600;color:var(--ink);
-  }
-  .choice:hover:not(:disabled){border-color:var(--ink-soft);}
-  .choice:disabled{cursor:default;}
-  .choice.correct{background:#e6f2e8;border-color:var(--good);color:var(--good-deep);}
-  .choice.wrong{background:#f6e6e2;border-color:var(--bad);color:var(--bad-deep);}
-  .feedback{
-    font-size:13.5px;padding:12px 14px;border-radius:10px;margin-bottom:14px;line-height:1.5;
-  }
-  .feedback.good{background:#e6f2e8;color:var(--good-deep);}
-  .feedback.bad{background:#f6e6e2;color:var(--bad-deep);}
-  .next-btn{
-    border:none;border-radius:999px;padding:10px 22px;font-weight:800;font-size:14px;color:#fffdf7;background:var(--ink);
-  }
-  .summary{text-align:center;padding:10px 0;}
-  .summary .score{font-family:'Kalam',cursive;font-size:34px;margin:8px 0;}
-  .summary p{color:var(--ink-soft);font-size:14px;margin:0 0 16px;}
-  .summary-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-  .btn-outline{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;font-size:13.5px;color:var(--ink);}
+.list { display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+.list li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+.list .lq { font-weight: 600; margin: 6px 0 4px; }
+.list .la { color: var(--muted); font-size: 15px; }
+h3.sec { margin: 26px 0 10px; font-family: var(--f-display); font-size: 21px; }
+h3.sec:first-child { margin-top: 0; }
 
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.eq { display: grid; gap: 10px; margin-bottom: 8px; }
+.eq div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font-family: var(--f-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
+.eq span { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.mn { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.mn div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: 14px; }
+.mn b { display: block; font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.foot { margin-top: 36px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 
-  @media (max-width:520px){
-    .brand h1{font-size:21px;}
-    .panel{padding:18px;}
-    .stop-body h4{font-size:15px;}
-  }
+@media (prefers-reduced-motion: reduce) { .flip .inner { transition: none; } }
 </style>
-</head>
-<body>
-<div class="wrap">
-  <div class="topbar">
-    <div class="brand">
-      <div class="mark">
-        <svg id="compassIcon" class="compass" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="9.5" stroke="#28241c" stroke-width="1.4"/>
-          <path d="M12 5.5L14 11L12 12.5L10 11Z" fill="#b0402f"/>
-          <path d="M12 18.5L10 13L12 11.5L14 13Z" fill="#28241c"/>
-        </svg>
-      </div>
-      <div>
-        <h1>Trailblazers</h1>
-        <p>4th grade basecamp</p>
-      </div>
-    </div>
-    <div class="progress-chip">
-      <span class="label">Stops mapped</span>
-      <span class="num" id="overallProgress">0 / 16</span>
-    </div>
-  </div>
 
-  <div class="panel" id="view"></div>
+<div class="app">
+  <header>
+    <div>
+      <div class="eyebrow">Biology · Chapters 4 to 7</div>
+      <h1>Exam 2 Practice</h1>
+      <p class="sub">Cells, energy, respiration, and photosynthesis.</p>
+    </div>
+    <div class="prog" id="prog"></div>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Practice mode"></nav>
+  <div class="filters" id="filters" role="group" aria-label="Chapter filter"></div>
+  <main id="view"></main>
+  <div class="foot">Progress is saved in this browser only. Check the 60 vs 75 percent figure and the 34 percent figure against your own slides.</div>
 </div>
 
 <script>
-const SUBJECTS = [
-  {
-    id: 'ela', name: 'Word Woods', subtitle: 'English Language Arts', color: 'ela',
-    icon: '<path d="M6 20V6a2 2 0 0 1 2-2h10v14H8a2 2 0 0 0-2 2Z" stroke="#fffdf7" stroke-width="1.6" fill="none"/><path d="M9 8h6M9 11h6" stroke="#fffdf7" stroke-width="1.4" stroke-linecap="round"/>',
-    desc: 'Reading, writing, and grammar trails through story and sentence.',
-    stops: [
-      {
-        title: 'Main idea and details',
-        blurb: "Every good passage is 'mostly about' one big idea, called the main idea. The other sentences are supporting details — facts and examples that back it up. A handy trick: cover up the details and ask, 'What is this whole thing really about?' That's your main idea.",
-        questions: [
-          { q: "A paragraph explains that bees collect nectar, make honey, and pollinate flowers as they visit blossoms. What is the MAIN IDEA?", choices: ["Bees are insects with six legs", "Bees play an important role by visiting flowers", "Flowers come in many colors", "Honey tastes sweet"], answer: 1, explain: "The paragraph is mostly about what bees do when they visit flowers — that's the main idea. The other facts are just details." },
-          { q: "Which sentence is a SUPPORTING DETAIL rather than a main idea?", choices: ["Rivers shape the land in several ways.", "One way rivers shape land is by carving canyons over time.", "Land can be shaped by wind, water, and ice.", "Weather changes the surface of the Earth."], answer: 1, explain: "This sentence gives one specific example (carving canyons) — that's a detail that supports a bigger idea, not the main idea itself." },
-          { q: "You want to find the main idea of a nonfiction article. What's the best first step?", choices: ["Memorize every sentence", "Ask what the whole article is mostly about", "Count the paragraphs", "Look only at the pictures"], answer: 1, explain: "Asking 'what is this mostly about?' is the fastest way to spot the main idea before digging into details." }
-        ]
-      },
-      {
-        title: 'Figurative language',
-        blurb: "Writers use figurative language to paint pictures with words. A SIMILE compares two things using 'like' or 'as' (brave as a lion). A METAPHOR says one thing IS another (the classroom was a zoo). An IDIOM is a phrase that means something different from its literal words (it's raining cats and dogs means it's raining hard).",
-        questions: [
-          { q: "Which sentence is a SIMILE?", choices: ["The wind howled like an angry wolf.", "The wind was an angry wolf.", "The wind blew hard.", "The wind stopped."], answer: 0, explain: "It uses 'like' to compare the wind to a wolf — that's the signal for a simile." },
-          { q: "Which sentence is a METAPHOR?", choices: ["Her smile was as bright as sunshine.", "Her smile was sunshine on a cloudy day.", "Her smile looked happy.", "Her smile was like a flower."], answer: 1, explain: "This sentence says the smile IS sunshine, with no 'like' or 'as' — that's a metaphor." },
-          { q: "'It's a piece of cake' is an idiom that means...", choices: ["Someone is baking dessert", "Something is very easy", "Something is very sweet", "It's time for a snack"], answer: 1, explain: "Idioms don't mean their literal words — 'a piece of cake' really means something is easy." }
-        ]
-      },
-      {
-        title: 'Grammar trail',
-        blurb: "Strong sentences use different parts of speech: PRONOUNS replace nouns (she, they), ADJECTIVES describe nouns (the tall tree), ADVERBS describe verbs and often end in -ly (ran quickly), PREPOSITIONAL PHRASES tell where or when (under the table), and CONJUNCTIONS connect ideas (and, but, because).",
-        questions: [
-          { q: "In 'The hikers walked slowly up the steep trail,' which word is the ADVERB?", choices: ["hikers", "slowly", "steep", "trail"], answer: 1, explain: "'Slowly' describes how they walked — adverbs often end in -ly and describe verbs." },
-          { q: "Which is the PREPOSITIONAL PHRASE in 'The map was hidden under the old bridge'?", choices: ["The map was hidden", "under the old bridge", "The map", "was hidden"], answer: 1, explain: "'Under the old bridge' tells WHERE the map was hidden — a prepositional phrase starts with a preposition like under, in, or on." },
-          { q: "Which word is a CONJUNCTION in 'We wanted to hike, but it started to rain'?", choices: ["wanted", "hike", "but", "rain"], answer: 2, explain: "'But' connects two ideas together — that makes it a conjunction." }
-        ]
-      },
-      {
-        title: 'Building an essay',
-        blurb: "A strong multi-paragraph essay has three parts: an INTRODUCTION with a hook and a thesis (your main point), BODY PARAGRAPHS that each cover one idea with evidence, and a CONCLUSION that wraps things up. A narrative TELLS A STORY, an opinion piece CONVINCES the reader, and an informative piece TEACHES facts.",
-        questions: [
-          { q: "Which part of an essay comes FIRST and introduces your main point?", choices: ["Conclusion", "Introduction", "Second body paragraph", "Works cited"], answer: 1, explain: "The introduction opens the essay and states your thesis, or main point, before the body paragraphs dig in." },
-          { q: "Which is the strongest THESIS statement for an essay about recycling?", choices: ["Recycling is a word.", "I saw a recycling bin yesterday.", "Schools should recycle more because it protects the environment and saves money.", "Bins come in different colors."], answer: 2, explain: "A good thesis states a clear opinion or main point that the rest of the essay will support." },
-          { q: "A student writes an essay explaining the steps of the water cycle using facts. What TYPE of writing is this?", choices: ["Narrative", "Opinion", "Informative", "Poetry"], answer: 2, explain: "Explaining facts and how something works is informative writing — its job is to teach, not to tell a story or persuade." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'math', name: 'Number Peaks', subtitle: 'Mathematics', color: 'math',
-    icon: '<path d="M12 4L20 20H4L12 4Z" stroke="#fffdf7" stroke-width="1.6" fill="none"/><path d="M9 20l2-4h2l2 4" stroke="#fffdf7" stroke-width="1.3"/>',
-    desc: 'Climb through multiplication, fractions, geometry, and word problems.',
-    stops: [
-      {
-        title: 'Multiplication and division',
-        blurb: "For multi-digit multiplication, multiply each place value and add the results. For long division, ask how many times the divisor fits into each part of the number — whatever is left over at the end is the remainder.",
-        questions: [
-          { q: "What is 214 × 3?", choices: ["632", "642", "624", "652"], answer: 1, explain: "4×3=12 (write 2, carry 1); 1×3=3+1=4; 2×3=6 → 642." },
-          { q: "84 ÷ 5 = ? (find the quotient and remainder)", choices: ["16 remainder 4", "15 remainder 9", "17 remainder 1", "16 remainder 5"], answer: 0, explain: "5 × 16 = 80, and 84 − 80 = 4, so the answer is 16 remainder 4." },
-          { q: "What is 23 × 12?", choices: ["266", "246", "276", "256"], answer: 2, explain: "23 × 12 = 23 × 10 + 23 × 2 = 230 + 46 = 276." }
-        ]
-      },
-      {
-        title: 'Fractions and decimals',
-        blurb: "EQUIVALENT fractions name the same amount with different numbers (1/2 = 2/4). To add or subtract fractions with LIKE denominators, just add or subtract the numerators and keep the denominator the same. Decimals are another way to write fractions with denominators of 10 or 100 (0.5 = 5/10 = 1/2).",
-        questions: [
-          { q: "Which fraction is EQUIVALENT to 2/3?", choices: ["3/6", "4/6", "2/6", "5/6"], answer: 1, explain: "Multiply the top and bottom of 2/3 by 2 to get 4/6 — same amount, different numbers." },
-          { q: "What is 3/8 + 2/8?", choices: ["5/8", "5/16", "1/8", "6/8"], answer: 0, explain: "With like denominators, add the numerators: 3 + 2 = 5, keep the denominator: 5/8." },
-          { q: "Which decimal is equal to 1/4?", choices: ["0.4", "0.14", "0.25", "1.4"], answer: 2, explain: "1/4 means 1 divided by 4, which equals 0.25." }
-        ]
-      },
-      {
-        title: 'Measurement and geometry',
-        blurb: "AREA of a rectangle is length × width; PERIMETER is the distance around the outside (add all the sides). To convert measurements within a system, remember key facts like 1 foot = 12 inches. Shapes can be classified by their angles (right, acute, obtuse) and by whether their sides are parallel or perpendicular.",
-        questions: [
-          { q: "A rectangle is 6 feet long and 4 feet wide. What is its AREA?", choices: ["10 sq ft", "20 sq ft", "24 sq ft", "28 sq ft"], answer: 2, explain: "Area = length × width = 6 × 4 = 24 square feet." },
-          { q: "How many inches are in 3 feet?", choices: ["24 inches", "30 inches", "36 inches", "40 inches"], answer: 2, explain: "1 foot = 12 inches, so 3 feet = 3 × 12 = 36 inches." },
-          { q: "A shape has four right angles and two pairs of parallel sides that are NOT all equal length. What is it?", choices: ["Square", "Rectangle", "Triangle", "Circle"], answer: 1, explain: "A rectangle has four right angles and two pairs of parallel sides, but unlike a square its sides aren't all equal." }
-        ]
-      },
-      {
-        title: 'Word problems and number theory',
-        blurb: "Multi-step word problems often need more than one operation — read carefully and decide what to do first. A FACTOR divides evenly into a number; a MULTIPLE is what you get by multiplying a number. A PRIME number has only two factors (1 and itself); a COMPOSITE number has more than two factors.",
-        questions: [
-          { q: "Maya buys 4 packs of pencils with 6 pencils each. She gives away 9 pencils. How many does she have left?", choices: ["24", "15", "9", "33"], answer: 1, explain: "4 × 6 = 24 pencils total; 24 − 9 = 15 pencils left." },
-          { q: "Is the number 17 PRIME or COMPOSITE?", choices: ["Prime — only divisible by 1 and 17", "Composite — divisible by 2 and 8", "Neither", "Both"], answer: 0, explain: "17 can only be divided evenly by 1 and 17, so it's prime." },
-          { q: "Which of these is NOT a factor of 24?", choices: ["6", "8", "9", "12"], answer: 2, explain: "24 ÷ 9 is not a whole number, so 9 is not a factor of 24. (6, 8, and 12 all divide evenly into 24.)" }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'science', name: 'Earth & Energy Lab', subtitle: 'Science', color: 'science',
-    icon: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" stroke="#fffdf7" stroke-width="1.5" fill="none"/>',
-    desc: 'Explore energy, forces, Earth\'s changes, living things, and experiments.',
-    stops: [
-      {
-        title: 'Energy and motion',
-        blurb: "Energy shows up in many forms — light, heat, sound, and motion. A FORCE is a push or pull that can start, stop, or change the direction of an object's motion. Friction is a force that slows things down when surfaces rub together.",
-        questions: [
-          { q: "A campfire gives off warmth you can feel and light you can see. Which TWO forms of energy is this?", choices: ["Sound and motion", "Light and heat", "Heat and sound", "Motion and light"], answer: 1, explain: "A campfire produces light (you can see it) and heat (you can feel its warmth)." },
-          { q: "A soccer ball rolling across grass slows down and stops. What force causes this?", choices: ["Gravity pulling it up", "Friction from the grass", "Sound waves", "Light energy"], answer: 1, explain: "Friction between the ball and the grass slows the ball down until it stops." },
-          { q: "What is a FORCE?", choices: ["A type of energy you can hear", "A push or pull on an object", "A form of light", "A kind of rock"], answer: 1, explain: "A force is any push or pull that can change an object's motion." }
-        ]
-      },
-      {
-        title: "Earth's processes",
-        blurb: "WEATHERING breaks rocks apart into smaller pieces right where they are (like ice cracking a boulder). EROSION carries those broken pieces away, often by wind, water, or ice. Together over long periods of time, these processes can form new rocks and reshape the land.",
-        questions: [
-          { q: "Rain freezes in a crack in a rock and slowly breaks it apart over many winters. This is an example of...", choices: ["Erosion", "Weathering", "Evaporation", "Pollination"], answer: 1, explain: "Weathering breaks rock apart in place — here, freezing water is doing the breaking." },
-          { q: "A river picks up sand and carries it far downstream. This is an example of...", choices: ["Weathering", "Erosion", "Condensation", "Photosynthesis"], answer: 1, explain: "Erosion is the moving of broken material — the river is carrying the sand away." },
-          { q: "Which of these is a common AGENT of erosion?", choices: ["Sunlight only", "Wind and flowing water", "Gravity alone stopping motion", "Warm temperatures only"], answer: 1, explain: "Wind and water are two of the most common forces that carry eroded material from place to place." }
-        ]
-      },
-      {
-        title: 'Living things and life cycles',
-        blurb: "Living things are built from structures that help them survive, like roots, leaves, lungs, or fins. Many organisms go through a LIFE CYCLE — a series of stages from birth to reproduction, like egg, larva, pupa, and adult for a butterfly.",
-        questions: [
-          { q: "Put the butterfly life cycle in the correct ORDER.", choices: ["Egg, larva (caterpillar), pupa (chrysalis), adult", "Adult, egg, pupa, larva", "Larva, egg, adult, pupa", "Pupa, adult, egg, larva"], answer: 0, explain: "A butterfly starts as an egg, hatches into a larva (caterpillar), forms a pupa (chrysalis), then emerges as an adult." },
-          { q: "A plant's roots mainly help it to...", choices: ["Make sound", "Absorb water and nutrients and anchor it", "Produce light", "Change color"], answer: 1, explain: "Roots pull water and nutrients from the soil and hold the plant in place." },
-          { q: "Which is an example of a life cycle stage?", choices: ["Seedling", "Boulder", "Thunderstorm", "Volcano"], answer: 0, explain: "A seedling is an early growth stage in a plant's life cycle." }
-        ]
-      },
-      {
-        title: 'Scientific method and environment',
-        blurb: "The scientific method is a series of steps scientists use to test ideas: ask a question, form a hypothesis (a testable guess), do an experiment, gather data, then draw a conclusion. People can also help or harm the environment — actions like recycling and conserving water reduce human impact.",
-        questions: [
-          { q: "What usually comes FIRST in the scientific method?", choices: ["Drawing a conclusion", "Asking a question", "Publishing results", "Building a model"], answer: 1, explain: "Scientific investigations start with a question you want to answer." },
-          { q: "A student guesses that plants grow taller with more sunlight, then designs a test to check it. This guess is called a...", choices: ["Conclusion", "Hypothesis", "Variable", "Observation"], answer: 1, explain: "A hypothesis is a testable guess made before running the experiment." },
-          { q: "Which action REDUCES human impact on the environment?", choices: ["Littering in a park", "Recycling paper and plastic", "Leaving lights on all day", "Wasting water"], answer: 1, explain: "Recycling reduces waste and the need for new raw materials, lowering our impact on the environment." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'social', name: 'Map Room', subtitle: 'Social Studies', color: 'social',
-    icon: '<path d="M4 6l6-2 6 2 4-1.5v13L16 19l-6-2-6 2V6Z" stroke="#fffdf7" stroke-width="1.5" fill="none"/><path d="M10 4v14M16 6v13" stroke="#fffdf7" stroke-width="1.3"/>',
-    desc: 'Chart US regions, history, government, and how economies work.',
-    stops: [
-      {
-        title: 'US regions and map skills',
-        blurb: "The United States is often divided into regions — like the Northeast, Southeast, Midwest, Southwest, and West — grouped by location and shared features. Maps use a MAP KEY (or legend) to explain symbols, a SCALE to show real distance, and LATITUDE and LONGITUDE lines to pinpoint exact locations.",
-        questions: [
-          { q: "What does a MAP KEY (legend) show you?", choices: ["The exact temperature", "What the symbols on the map mean", "The population of a country", "The date the map was made"], answer: 1, explain: "A map key explains what each symbol or color on the map stands for." },
-          { q: "Which lines run EAST-WEST around the globe and are used to measure distance north or south of the equator?", choices: ["Longitude lines", "Latitude lines", "Time zone lines", "Border lines"], answer: 1, explain: "Latitude lines run horizontally (east-west) and measure distance from the equator." },
-          { q: "Florida and Georgia are commonly grouped into which US region?", choices: ["Southeast", "Pacific Northwest", "Great Plains", "Northeast"], answer: 0, explain: "Florida and Georgia are located in the Southeast region of the United States." }
-        ]
-      },
-      {
-        title: 'Native Americans and early settlements',
-        blurb: "Many Native American nations lived across North America long before European settlers arrived, each with its own language, traditions, and ways of living off the land. Early European settlements, like Jamestown and Plymouth, depended on relationships — and conflicts — with nearby Native nations to survive.",
-        questions: [
-          { q: "Before European settlers arrived, North America was home to...", choices: ["No people at all", "Many different Native American nations with their own cultures", "Only one Native American nation", "Only European explorers"], answer: 1, explain: "North America was home to many distinct Native American nations, each with unique traditions and languages." },
-          { q: "Jamestown, founded in 1607, is known as...", choices: ["The first university in America", "One of the first permanent English settlements in America", "A Native American capital", "A modern US city with no history"], answer: 1, explain: "Jamestown, Virginia was one of the first lasting English settlements in North America." },
-          { q: "Early settlers often relied on nearby Native American nations for...", choices: ["Nothing at all", "Knowledge of local farming, hunting, and survival", "Building airplanes", "Modern medicine"], answer: 1, explain: "Native American nations often shared knowledge about local crops, hunting, and land that helped settlers survive." }
-        ]
-      },
-      {
-        title: 'Government basics',
-        blurb: "The US government is divided into three branches so no single part has too much power. The LEGISLATIVE branch (Congress) makes laws. The EXECUTIVE branch (the President) enforces laws. The JUDICIAL branch (the courts) interprets laws and decides if they are fair under the Constitution.",
-        questions: [
-          { q: "Which branch of government MAKES the laws?", choices: ["Executive", "Judicial", "Legislative", "Local"], answer: 2, explain: "The legislative branch, made up of Congress, is responsible for making laws." },
-          { q: "The President belongs to which branch of government?", choices: ["Judicial", "Executive", "Legislative", "Municipal"], answer: 1, explain: "The President leads the executive branch, which enforces and carries out laws." },
-          { q: "A mayor who runs a city government is an example of which LEVEL of government?", choices: ["Federal", "State", "Local", "International"], answer: 2, explain: "A mayor governs a city or town, which is a local level of government, separate from state or federal." }
-        ]
-      },
-      {
-        title: 'Economics basics',
-        blurb: "GOODS are physical items people make or buy, like shoes or apples. SERVICES are actions people do for others, like teaching or fixing a car. SUPPLY is how much of something is available, and DEMAND is how much people want it — when demand is high but supply is low, prices tend to rise.",
-        questions: [
-          { q: "Which of these is a SERVICE, not a good?", choices: ["A loaf of bread", "A haircut from a barber", "A bicycle", "A backpack"], answer: 1, explain: "A haircut is an action performed for someone, making it a service rather than a physical good." },
-          { q: "A toy becomes very popular right before the holidays, but stores only have a few left. What likely happens to its PRICE?", choices: ["It stays exactly the same", "It goes up, because demand is high and supply is low", "It goes down", "Prices never change"], answer: 1, explain: "When demand is high and supply is limited, prices usually rise." },
-          { q: "A farmer who grows and sells corn is acting as a...", choices: ["Consumer only", "Producer", "Government official", "Tourist"], answer: 1, explain: "A producer makes or grows goods to sell — the farmer growing corn is a producer." }
-        ]
-      }
-    ]
-  }
+var CH = { 4: 'Cell structure', 5: 'Membranes and energy', 6: 'Respiration', 7: 'Photosynthesis' };
+
+/* [chapter, question, answer] */
+var CARDS_RAW = [
+[4,"State the three principles of cell theory.","1) All living things are made of one or more cells.<br>2) The cell is the basic unit of structure and function.<br>3) All cells come from pre existing cells.<em class='hook'>Made of, Made by, Made from</em>"],
+[4,"What do bacteria, plant, and animal cells all share?","A plasma membrane, cytoplasm, ribosomes, and DNA."],
+[4,"What is the biggest difference between bacteria and plant or animal cells?","Bacteria are prokaryotes: no nucleus (DNA sits in a nucleoid) and no membrane bound organelles. Plant and animal cells are eukaryotes and have both."],
+[4,"What is found in plant cells but not animal cells?","Chloroplasts, a large central vacuole, and a cellulose cell wall."],
+[4,"Which cell types have a cell wall?","Bacteria (peptidoglycan) and plants (cellulose). Animal cells have none."],
+[4,"Plasma membrane: structure and function?","A phospholipid bilayer with embedded proteins. It is a selectively permeable boundary that controls what enters and leaves the cell."],
+[4,"How are phospholipids arranged in the membrane?","Hydrophilic (water loving) heads face the watery outside and inside. Hydrophobic (water fearing) tails face each other in the middle.<em class='hook'>Heads hang out in water, tails tuck inside</em>"],
+[4,"Nucleus: function?","Holds the DNA and controls the cell. Double membrane envelope with nuclear pores."],
+[4,"Nucleolus vs nucleoid?","Nucleolus: inside the nucleus, makes ribosomal RNA and assembles ribosome parts (ribosome factory).<br>Nucleoid: the membrane free region of a prokaryote where its DNA sits."],
+[4,"Mitochondria: function and structure?","Cellular respiration, makes most of the cell's ATP. Double membrane, folded inner membrane (cristae), matrix inside, own DNA.<em class='hook'>Powerhouse</em>"],
+[4,"Chloroplast: function and structure?","Photosynthesis in plants and algae. Double membrane, thylakoids stacked into grana, fluid stroma, own DNA."],
+[4,"Which structures belong to the endomembrane system?","Nuclear envelope, rough ER, smooth ER, Golgi, lysosomes, vacuoles, and the plasma membrane.<em class='hook'>Mitochondria and chloroplasts are NOT part of it</em>"],
+[4,"Rough ER: function?","Ribosomes on its surface. Makes and folds proteins headed for secretion, membranes, or lysosomes.<em class='hook'>Rough = Ribosomes = Proteins</em>"],
+[4,"Smooth ER: function?","No ribosomes. Makes lipids and steroids, detoxifies drugs and poisons, stores calcium.<em class='hook'>Smooth = Slick lipids, Steroids, Sweeps toxins</em>"],
+[4,"Golgi apparatus: function?","Receives vesicles from the ER, modifies, sorts, and packages products, then ships them out in vesicles.<em class='hook'>The post office</em>"],
+[4,"Order the path of a secretory protein.","Rough ER (made) → transport vesicle → Golgi (modified) → secretory vesicle → plasma membrane → released by exocytosis.<em class='hook'>Rich Guys Value Paychecks: Rough ER, Golgi, Vesicle, Plasma membrane</em>"],
+[4,"Lysosome: function?","A sac of digestive (hydrolytic) enzymes. Breaks down food, bacteria, and worn out organelles. Mostly animal cells."],
+[4,"Central vacuole: function?","Plant cells. Stores water, ions, nutrients, waste, and pigments. Its pressure (turgor) keeps the plant firm."],
+[4,"Contractile vacuole: function?","Pumps out excess water. Found in freshwater protists such as Paramecium.<em class='hook'>Contracts to Cast out water</em>"],
+[4,"Food vacuole: function?","Holds food brought in by phagocytosis until lysosomes digest it."],
+[4,"Peroxisome: function?","Breaks down fatty acids and detoxifies alcohol. Makes hydrogen peroxide, then the enzyme catalase converts it to water and oxygen."],
+[4,"Flagella vs cilia?","Both are microtubules in a 9 + 2 pattern.<br>Flagella: long, few, whip like motion (sperm).<br>Cilia: short, many, coordinated beating (windpipe cilia sweep mucus).<em class='hook'>F = Few and Far, C = Crowds and Close</em>"],
+
+[5,"Which transport types need ATP?","Only active transport."],
+[5,"Which transport types are driven by a concentration gradient?","All passive transport: diffusion, osmosis, and facilitated diffusion."],
+[5,"Which transport types need protein molecules?","Facilitated diffusion (channel or carrier) and active transport (pump). Osmosis may use aquaporins."],
+[5,"Which transport moves solutes against the gradient?","Active transport, from low to high concentration. Example: the sodium potassium pump."],
+[5,"Define diffusion.","Movement of solutes from an area of high concentration to low concentration. No energy needed."],
+[5,"Define osmosis.","Diffusion of water across a selectively permeable membrane, toward the side with more solute.<em class='hook'>Water follows salt</em>"],
+[5,"Define facilitated diffusion.","Passive movement of ions and polar molecules (like glucose) through a channel or carrier protein, down the gradient, with no ATP."],
+[5,"What is the fluid mosaic model?","The membrane is fluid because phospholipids and proteins drift sideways. It is a mosaic because proteins, cholesterol, and carbohydrates are scattered through the bilayer."],
+[5,"Isotonic solution?","Same solute concentration as the cell. No net water movement."],
+[5,"Hypertonic solution?","More solute outside than inside. Water leaves. Animal cells shrivel (crenation), plant cells plasmolyze.<em class='hook'>Hyper = shriveled raisin</em>"],
+[5,"Hypotonic solution?","Less solute outside than inside. Water enters. Animal cells swell and may burst (lysis), plant cells become turgid.<em class='hook'>Hypo = Hippo, swollen</em>"],
+[5,"Which solution does each cell type prefer?","Animal cells prefer isotonic. Plant cells prefer hypotonic (turgid, and the cell wall keeps them from bursting)."],
+[5,"Kinetic energy vs chemical energy?","Kinetic is energy of motion (moving objects, heat, light). Chemical is stored potential energy in the bonds of molecules (food, ATP)."],
+[5,"Exergonic vs endergonic?","Exergonic: releases energy, products have less energy (cellular respiration).<br>Endergonic: needs an energy input, products have more energy (photosynthesis).<em class='hook'>EXergonic energy EXits, ENdergonic energy ENters</em>"],
+[5,"What happens when ATP loses a phosphate group?","ATP → ADP + phosphate + energy. The released energy powers endergonic reactions."],
+[5,"What do enzymes do, and what macromolecule are they?","They speed up reactions by lowering activation energy and are not used up. Enzymes are proteins."],
+[5,"What is activation energy?","The energy needed to start a reaction, the hill the reactants must climb. Enzymes shrink the hill."],
+[5,"What is the active site?","The pocket on the enzyme where the substrate binds. Its shape is specific, like a lock and key."],
+[5,"How do temperature and pH affect an enzyme?","Each enzyme has an optimum. Small changes slow it. Extreme heat or the wrong pH denatures it: the 3D shape changes, the active site is ruined, and it stops working."],
+
+[6,"Write the equation for cellular respiration.","C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + ATP"],
+[6,"Write the equation for photosynthesis.","6 CO<sub>2</sub> + 6 H<sub>2</sub>O + light energy → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub><em class='hook'>The mirror image of respiration</em>"],
+[6,"Where do respiration and photosynthesis happen?","Respiration: mitochondria (glycolysis starts in the cytoplasm).<br>Photosynthesis: chloroplasts."],
+[6,"How do cells capture the energy released by respiration?","In ATP. Roughly a third of the energy in glucose (about 34 percent) ends up in ATP, the rest is lost as heat."],
+[6,"Products and by products of cellular respiration?","Product: ATP.<br>By products: CO<sub>2</sub>, H<sub>2</sub>O, and heat."],
+[6,"Products and by products of photosynthesis?","Product: glucose.<br>By product: O<sub>2</sub> (from splitting water)."],
+[6,"Oxidation vs reduction?","Oxidation is loss of electrons. Reduction is gain of electrons.<em class='hook'>OIL RIG: Oxidation Is Loss, Reduction Is Gain</em>"],
+[6,"Which enzyme type is involved in redox reactions?","Dehydrogenase. It removes hydrogen (electrons plus protons) and passes them to the carrier NAD+, making NADH."],
+[6,"What is a kilocalorie?","The energy needed to raise 1 kg of water by 1 degree Celsius, equal to 1000 calories. The Calories on food labels."],
+[6,"What is glycolysis and how many ATP does it gain?","Splits one 6 carbon glucose into two 3 carbon pyruvate. Uses 2 ATP and makes 4, so the net gain is 2 ATP (plus 2 NADH).<em class='hook'>Glyco = sugar, lysis = split</em>"],
+[6,"Where does glycolysis happen, and does it need oxygen?","In the cytoplasm. It does not need oxygen."],
+[6,"Name the three stages of cellular respiration and where each happens.","1) Glycolysis: cytoplasm.<br>2) Citric acid cycle: mitochondrial matrix.<br>3) Electron transport chain and ATP synthase: inner mitochondrial membrane, O<sub>2</sub> is the final electron acceptor, most ATP is made here.<em class='hook'>Giant Cats Eat</em>"],
+[6,"How can yeast make ATP? What is a facultative anaerobe?","Without oxygen, yeast does alcohol fermentation (pyruvate → ethanol + CO<sub>2</sub>). With oxygen it uses full respiration. A facultative anaerobe can live with or without oxygen."],
+[6,"What must happen to starch and glycogen before they fuel respiration?","They must be hydrolyzed (broken down) into glucose, which then enters glycolysis."],
+[6,"When proteins are used for energy, what do they become?","They are hydrolyzed to amino acids, the amino group is removed, and the carbon skeletons become intermediates of glycolysis and the citric acid cycle."],
+[6,"When fats are used for energy, what are they hydrolyzed into?","Glycerol (becomes G3P, enters glycolysis) and fatty acids (become 2 carbon acetyl CoA, enter the citric acid cycle)."],
+[6,"What percent of the daily diet maintains brain cells and life sustaining activities?","About 75 percent (some sources say 60 to 75). Check the number in your textbook or slides."],
+
+[7,"Define autotroph, heterotroph, photoautotroph, and chemotroph.","Autotroph: makes its own food.<br>Heterotroph: must eat other organisms.<br>Photoautotroph: autotroph that uses light.<br>Chemotroph: gets energy from chemical compounds.<em class='hook'>Auto = self, hetero = other, photo = light, chemo = chemicals</em>"],
+[7,"Where does photosynthesis happen, and where does its energy come from?","In the chloroplast. The energy is electromagnetic energy (light) from the sun."],
+[7,"Where do the light reactions happen?","In the thylakoid membranes, inside the grana of the chloroplast.<em class='hook'>Light in Thylakoid</em>"],
+[7,"Where does the Calvin cycle happen?","In the stroma of the chloroplast.<em class='hook'>Sugar in Stroma</em>"],
+[7,"What do the light reactions produce?","ATP, NADPH, and O<sub>2</sub>. Light splits water, electrons run down an electron transport chain, H+ flows through ATP synthase to make ATP, and Photosystem I loads electrons onto NADP+ to make NADPH."],
+[7,"What does the Calvin cycle produce?","Glucose (through G3P), plus ADP and NADP+ that return to the light reactions to be recharged."],
+[7,"Which pigment drives photosynthesis, and why are plants green?","Chlorophyll. It absorbs red and blue violet light and reflects green."],
+[7,"Which color contributes the least energy: red, blue, or green?","Green. It is reflected, not absorbed."],
+[7,"What benefit do carotenoids give plants?","They absorb extra wavelengths and pass the energy to chlorophyll, and they protect the plant by dissipating excess light. They also give fall leaves their yellow and orange."],
+[7,"What is the electron transport chain?","A series of electron carrier molecules built into a membrane. Electrons pass along it, and the released energy pumps H+ across the membrane to build a gradient."],
+[7,"What reaction does ATP synthase drive?","ADP + phosphate → ATP, powered by H+ flowing back through it like water turning a turbine."],
+[7,"Basic events of Photosystem II?","Light excites electrons in chlorophyll. Water is split to replace them, releasing O<sub>2</sub> and H+. The electrons go down the electron transport chain, which builds the H+ gradient for ATP.<em class='hook'>II comes before I</em>"],
+[7,"Basic events of Photosystem I?","Absorbs light and re energizes the electrons, which are handed to NADP+ to make NADPH."],
+[7,"What is mesophyll and why does it matter?","The leaf's interior tissue. Its cells are packed with chloroplasts, so most photosynthesis happens there."],
+[7,"List the Calvin cycle steps in order.","1) Carbon fixation (CO<sub>2</sub> joins RuBP)<br>2) Reduction (ATP and NADPH make G3P)<br>3) Release of G3P<br>4) Regeneration of RuBP<em class='hook'>Cool Rabbits Run Rapidly</em>"],
+[7,"What do stomata do?","They are leaf pores that let CO<sub>2</sub> in and O<sub>2</sub> and water vapor out."],
+[7,"What is the stroma?","The thick fluid inside the chloroplast, outside the thylakoids. The Calvin cycle runs here."],
+[7,"Identify the chloroplast parts: thylakoid, grana, chlorophyll location.","Thylakoid: flattened membrane sac.<br>Grana: stacks of thylakoids.<br>Chlorophyll: embedded in the thylakoid membranes.<br>The chloroplast has a double membrane around it, with the stroma inside."],
+[7,"Where does the oxygen released by photosynthesis come from?","From splitting water, not from CO<sub>2</sub>."]
 ];
 
-const BOOKS = [
-  { shelf: 'Adventure and survival', items: [
-    { title: 'Hatchet', author: 'Gary Paulsen', hook: 'A boy survives alone in the Canadian wilderness after a plane crash. Tense, spare, and gripping.' },
-    { title: 'The Wild Robot', author: 'Peter Brown', hook: 'A robot washes ashore on a wild island and has to learn to survive among the animals.' },
-    { title: 'Island of the Blue Dolphins', author: 'Scott O\'Dell', hook: 'A girl survives alone on an island for years, based on a true story.' }
-  ]},
-  { shelf: 'Fantasy and magic', items: [
-    { title: 'Percy Jackson and the Olympians: The Lightning Thief', author: 'Rick Riordan', hook: 'A kid discovers he\'s the son of a Greek god and gets pulled into a fast, funny quest.' },
-    { title: 'Harry Potter and the Sorcerer\'s Stone', author: 'J.K. Rowling', hook: 'The start of the series most kids grow into around this age — a great next step up.' },
-    { title: 'The Mysterious Benedict Society', author: 'Trenton Lee Stewart', hook: 'Four gifted kids solve puzzles and go undercover to stop a villain\'s secret plan.' }
-  ]},
-  { shelf: 'Mystery', items: [
-    { title: 'The Westing Game', author: 'Ellen Raskin', hook: 'Sixteen heirs compete to solve a wealthy man\'s murder in this clever, twisty classic.' },
-    { title: 'Book Scavenger', author: 'Jennifer Chambliss Bertman', hook: 'A citywide book-hunting game turns into a real puzzle to crack in San Francisco.' }
-  ]},
-  { shelf: 'Real-world heart and courage', items: [
-    { title: 'The One and Only Ivan', author: 'Katherine Applegate', hook: 'A gorilla in a shopping-mall enclosure tells his own story. Quietly powerful.' },
-    { title: 'Wonder', author: 'R.J. Palacio', hook: 'A boy with facial differences starts school for the first time. Honest and moving.' },
-    { title: 'Number the Stars', author: 'Lois Lowry', hook: 'A Danish girl helps hide her Jewish best friend during World War II.' }
-  ]},
-  { shelf: 'Nonfiction and true stories', items: [
-    { title: 'Who Was...? series', author: 'various authors', hook: 'Short, punchy biographies of historical figures — easy to binge one after another.' },
-    { title: 'The Boy Who Harnessed the Wind (Young Readers Edition)', author: 'William Kamkwamba', hook: 'A true story of a teen in Malawi who builds a windmill to save his family\'s farm.' }
-  ]}
+/* [chapter, question, options, correct index, explanation] */
+var QS_RAW = [
+[4,"Which structure is found only in plant cells?",["Mitochondrion","Ribosome","Chloroplast","Lysosome"],2,"Chloroplasts do photosynthesis. Animal and bacterial cells have none."],
+[4,"The DNA of a bacterium sits in a region called the:",["Nucleolus","Nucleoid","Nucleus","Golgi"],1,"The nucleoid has no membrane around it. The nucleolus is inside a eukaryote's nucleus."],
+[4,"The nucleolus is responsible for:",["Making ATP","Assembling ribosome parts","Making steroids","Digesting old organelles"],1,"It makes ribosomal RNA and assembles ribosome subunits."],
+[4,"The rough ER looks rough because of:",["Ribosomes","Lysosomes","Cholesterol","Cellulose"],0,"Ribosomes on its surface make proteins for secretion, membranes, and lysosomes."],
+[4,"Which organelle makes lipids and steroids?",["Rough ER","Smooth ER","Golgi","Lysosome"],1,"Smooth ER has no ribosomes and handles lipids, detox, and calcium storage."],
+[4,"Which is the correct path of a secreted protein?",["Golgi, rough ER, vesicle, membrane","Rough ER, Golgi, vesicle, plasma membrane","Smooth ER, lysosome, Golgi, membrane","Golgi, nucleus, ER, membrane"],1,"Rich Guys Value Paychecks: Rough ER, Golgi, Vesicle, Plasma membrane."],
+[4,"Enzymes that digest worn out organelles are found in:",["Lysosomes","Ribosomes","Peroxisomes","The nucleolus"],0,"Lysosomes hold hydrolytic enzymes for digestion."],
+[4,"What does a contractile vacuole do?",["Stores starch","Pumps out excess water","Makes ATP","Digests bacteria"],1,"It is found in freshwater protists like Paramecium."],
+[4,"Which organelle uses catalase to break down hydrogen peroxide?",["Mitochondrion","Lysosome","Peroxisome","Golgi"],2,"Catalase converts H2O2 into water and oxygen inside the peroxisome."],
+[4,"Which is NOT part of the endomembrane system?",["Golgi","Lysosome","Smooth ER","Mitochondrion"],3,"Mitochondria and chloroplasts are separate from the endomembrane system."],
+[4,"Compared with cilia, flagella are:",["Shorter and more numerous","Longer and fewer","Made of cellulose","Found only in plants"],1,"F = Few and Far. Both have a 9 + 2 microtubule pattern."],
+[4,"Which is NOT a principle of cell theory?",["All living things are made of cells","The cell is the basic unit of life","All cells come from existing cells","Cells arise spontaneously from nonliving matter"],3,"Cells come only from pre existing cells."],
+[4,"Phospholipid tails are:",["Hydrophilic and face outward","Hydrophobic and face inward","Hydrophilic and face inward","Hydrophobic and face outward"],1,"Tails avoid water and hide inside the bilayer."],
+[4,"Which cells have a cell wall?",["Animal cells only","Bacteria and plants","Plants only","All three cell types"],1,"Bacteria have peptidoglycan walls and plants have cellulose walls."],
+
+[5,"Which transport type requires ATP?",["Diffusion","Osmosis","Facilitated diffusion","Active transport"],3,"Only active transport spends ATP."],
+[5,"Glucose moves through a carrier protein with no ATP. This is:",["Active transport","Facilitated diffusion","Simple diffusion","Exocytosis"],1,"Protein helps, but the movement is down the gradient."],
+[5,"Osmosis is the movement of:",["Solutes with ATP","Water across a selectively permeable membrane","Proteins through pores","Ions against a gradient"],1,"Water follows salt."],
+[5,"A red blood cell placed in a hypotonic solution will:",["Shrivel","Stay the same","Swell and may burst","Make more ATP"],2,"Less solute outside means water rushes in."],
+[5,"A plant cell in a hypertonic solution undergoes:",["Lysis","Plasmolysis","Turgor","Fermentation"],1,"Water leaves and the membrane pulls away from the wall."],
+[5,"Which solution do plant cells prefer?",["Hypertonic","Isotonic","Hypotonic","Saturated"],2,"Turgid cells keep the plant firm, and the wall prevents bursting."],
+[5,"A solution with more solute than the cell interior is:",["Hypertonic","Hypotonic","Isotonic","Neutral"],0,"Hyper means more solute outside."],
+[5,"Which movement goes from low to high concentration?",["Diffusion","Osmosis","Facilitated diffusion","Active transport"],3,"That requires ATP and a pump."],
+[5,"An exergonic reaction:",["Absorbs energy","Releases energy","Builds proteins","Needs light"],1,"EXergonic, energy EXits."],
+[5,"When ATP becomes ADP, the cell:",["Absorbs energy","Releases energy","Makes glucose","Denatures enzymes"],1,"Losing a phosphate group releases energy."],
+[5,"Enzymes are made of:",["Lipids","Carbohydrates","Proteins","Nucleic acids"],2,"Most enzyme names end in ase."],
+[5,"Activation energy is:",["The energy released by ATP","The energy needed to start a reaction","The heat of an enzyme","The energy in light"],1,"Enzymes lower this barrier."],
+[5,"Boiling an enzyme will most likely:",["Speed it up","Denature it and ruin the active site","Make it a lipid","Have no effect"],1,"Extreme heat changes its 3D shape."],
+[5,"The fluid mosaic model says that:",["The membrane is rigid","Phospholipids and proteins move sideways within the bilayer","Membranes contain no protein","Only lipids cross"],1,"Fluid because parts drift, mosaic because pieces differ."],
+
+[6,"Which equation is cellular respiration?",["6 CO2 + 6 H2O + light → C6H12O6 + 6 O2","C6H12O6 + 6 O2 → 6 CO2 + 6 H2O + ATP","C6H12O6 → 2 pyruvate + O2","6 O2 + 6 H2O → glucose"],1,"Glucose and oxygen go in. CO2, water, and ATP come out."],
+[6,"In cellular respiration, oxygen is:",["Oxidized","Reduced to water","Made from glucose","Released as a product"],1,"Oxygen is the final electron acceptor and becomes water."],
+[6,"Oxidation is:",["Gain of electrons","Loss of electrons","Gain of protons only","Loss of water"],1,"OIL RIG: Oxidation Is Loss."],
+[6,"What is the net ATP gain from glycolysis?",["1","2","4","32"],1,"It uses 2 ATP and makes 4."],
+[6,"Glycolysis occurs in the:",["Mitochondrial matrix","Inner mitochondrial membrane","Cytoplasm","Chloroplast"],2,"It needs no oxygen and no mitochondria."],
+[6,"A facultative anaerobe is an organism that:",["Only lives without oxygen","Only lives with oxygen","Can live with or without oxygen","Cannot make ATP"],2,"Yeast is an example."],
+[6,"Yeast without oxygen produces:",["Lactic acid and O2","Ethanol and CO2","Glucose and O2","Only water"],1,"Alcohol fermentation. That is how bread rises."],
+[6,"Before starch can be used in glycolysis it must be:",["Oxidized to CO2","Hydrolyzed to glucose","Made into fat","Turned into amino acids"],1,"Digestion breaks polysaccharides into glucose."],
+[6,"Fatty acids enter the citric acid cycle as:",["Pyruvate","Acetyl CoA","Glucose","G3P"],1,"Fatty acids are chopped into 2 carbon acetyl CoA. Glycerol becomes G3P."],
+[6,"A kilocalorie raises the temperature of 1 kg of water by:",["1 degree Celsius","10 degrees Celsius","1 degree Kelvin per gram","100 degrees Celsius"],0,"It equals 1000 calories, the Calories on food labels."],
+[6,"Which enzyme type runs redox reactions?",["Hydrolase","Dehydrogenase","Polymerase","Lipase"],1,"It hands hydrogen to NAD+ to make NADH."],
+
+[7,"An organism that makes food using light is a:",["Chemotroph","Heterotroph","Photoautotroph","Decomposer"],2,"Photo means light, auto means self."],
+[7,"The light reactions occur in the:",["Stroma","Thylakoid membranes","Mitochondrion","Cytoplasm"],1,"Light in Thylakoid."],
+[7,"The Calvin cycle occurs in the:",["Thylakoid","Stroma","Nucleus","Inner membrane of the mitochondrion"],1,"Sugar in Stroma."],
+[7,"The light reactions produce:",["Glucose and CO2","ATP, NADPH, and O2","ADP, NADP+, and glucose","Only heat"],1,"The Calvin cycle then spends the ATP and NADPH."],
+[7,"The oxygen released in photosynthesis comes from:",["CO2","Glucose","Water","ATP"],2,"Light splits water."],
+[7,"Plants look green because chlorophyll:",["Absorbs green light","Reflects green light","Makes green sugar","Only absorbs infrared"],1,"It absorbs red and blue and reflects green."],
+[7,"Which color contributes the least energy to photosynthesis?",["Red","Blue","Green","Violet"],2,"Green is mostly reflected."],
+[7,"Carotenoids help plants by:",["Making glucose","Passing energy to chlorophyll and protecting from excess light","Splitting water","Storing starch"],1,"They are accessory pigments and also make fall colors."],
+[7,"What is the correct order of the Calvin cycle?",["Reduction, fixation, regeneration, release","Carbon fixation, reduction, release of G3P, regeneration of RuBP","Regeneration, release, fixation, reduction","Release, reduction, regeneration, fixation"],1,"Cool Rabbits Run Rapidly."],
+[7,"Stomata are used mainly for:",["Storing water","Gas exchange","Making chlorophyll","Absorbing minerals"],1,"CO2 goes in, O2 and water vapor go out."],
+[7,"ATP synthase makes ATP from:",["Glucose and O2","ADP and phosphate using H+ flow","NADPH and CO2","Water and light only"],1,"H+ flows through it like water through a turbine."],
+[7,"Chlorophyll is located in the:",["Stroma","Thylakoid membranes","Outer membrane","Cytoplasm"],1,"That is where the light reactions run."],
+[7,"Which two molecules return from the Calvin cycle to the light reactions?",["CO2 and O2","ADP and NADP+","Glucose and water","ATP and NADPH"],1,"They get recharged into ATP and NADPH."],
+[7,"Mesophyll is:",["The chloroplast fluid","Leaf interior tissue packed with chloroplasts","A pigment","A stack of thylakoids"],1,"Most photosynthesis happens there."],
+[7,"A stack of thylakoids is called a:",["Stroma","Granum","Cristae","Nucleoid"],1,"Grana is the plural."]
 ];
 
-const TIPS = [
-  { t: 'Reading stamina', d: 'Build up to 20-30 minutes of independent reading a day, a little longer each week.' },
-  { t: 'Note-taking', d: 'Jot down key words and short phrases instead of whole sentences while reading or listening.' },
-  { t: 'Big assignments', d: 'Break multi-day projects into small daily steps so nothing gets left until the last minute.' },
-  { t: 'Team projects', d: 'Good group work means listening to others, sharing jobs fairly, and checking in often.' }
-];
+var CARDS = CARDS_RAW.map(function (c, i) { return { id: i, ch: c[0], q: c[1], a: c[2] }; });
+var QS = QS_RAW.map(function (c, i) { return { id: i, ch: c[0], q: c[1], o: c[2], ans: c[3], why: c[4] }; });
 
-let state = { view: 'map', subjectId: null, stopIndex: null, qIndex: 0, correctCount: 0, locked: false };
-let progress = {};
-SUBJECTS.forEach(s => { progress[s.id] = s.stops.map(() => false); });
-let bookDone = {};
-function bookCount(){ return BOOKS.reduce((n,g) => n + g.items.length, 0); }
+var KEY = 'exam2-practice-v1';
+var store = { cards: {}, qmiss: {}, qseen: {} };
+try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); store.cards = p.cards || {}; store.qmiss = p.qmiss || {}; store.qseen = p.qseen || {}; } } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
-function totalDone(){ return Object.values(progress).flat().filter(Boolean).length; }
-function totalStops(){ return SUBJECTS.reduce((n,s) => n + s.stops.length, 0); }
+var st = { tab: 'cards', ch: 'all', mode: 'all', shuf: false, deck: [], i: 0, flipped: false,
+  quiz: { phase: 'setup', n: 10, list: [], i: 0, picked: null, score: 0, missed: [], order: [0, 1, 2, 3] } };
 
-function updateHeader(){
-  document.getElementById('overallProgress').textContent = totalDone() + ' / ' + totalStops();
-  const pct = totalDone() / totalStops();
-  document.getElementById('compassIcon').style.transform = 'rotate(' + Math.round(pct*360) + 'deg)';
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function inCh(x) { return st.ch === 'all' || String(x.ch) === String(st.ch); }
+function tagHtml(ch) { return '<span class="tag"><i class="d' + ch + '"></i>Ch ' + ch + ' · ' + CH[ch] + '</span>'; }
+
+function rebuildDeck() {
+  var ids = CARDS.filter(inCh).filter(function (c) {
+    var s = store.cards[c.id];
+    return st.mode === 'all' || (st.mode === 'unknown' && s !== 'got') || (st.mode === 'miss' && s === 'miss');
+  }).map(function (c) { return c.id; });
+  if (st.shuf) ids = shuffle(ids);
+  st.deck = ids; st.i = 0; st.flipped = false;
 }
 
-function render(){
-  updateHeader();
-  const view = document.getElementById('view');
-  if(state.view === 'map') view.innerHTML = renderMap();
-  else if(state.view === 'subject') view.innerHTML = renderSubject();
-  else if(state.view === 'stop') view.innerHTML = renderStop();
-  bindEvents();
+function countMissed() {
+  var a = 0, b = 0;
+  CARDS.filter(inCh).forEach(function (c) { if (store.cards[c.id] === 'miss') a++; });
+  QS.filter(inCh).forEach(function (q) { if (store.qmiss[q.id]) b++; });
+  return [a, b];
 }
 
-function renderMap(){
-  const cards = SUBJECTS.map(s => {
-    const done = progress[s.id].filter(Boolean).length;
-    const dots = s.stops.map((_,i) => '<span class="stop-dot ' + (progress[s.id][i] ? 'done' : '') + '"></span>').join('');
-    return '<button class="region-card" data-go-subject="' + s.id + '">' +
-      '<span class="stripe" style="background:var(--' + s.color + ')"></span>' +
-      '<span class="icon-badge" style="background:var(--' + s.color + ')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none">' + s.icon + '</svg></span>' +
-      '<h3>' + s.name + '</h3>' +
-      '<p class="desc">' + s.desc + '</p>' +
-      '<div class="stops-row">' + dots + '<span style="font-size:12px;color:var(--ink-soft);margin-left:4px;">' + done + '/' + s.stops.length + ' stops</span></div>' +
-      '<span class="go" style="background:var(--' + s.color + ')">Start trail</span>' +
-      '</button>';
+function chromeHtml() {
+  var known = CARDS.filter(function (c) { return store.cards[c.id] === 'got'; }).length;
+  var pct = Math.round(known / CARDS.length * 100);
+  document.getElementById('prog').innerHTML =
+    '<div class="row"><span>Cards known</span><b>' + known + ' / ' + CARDS.length + '</b></div><div class="bar"><i style="width:' + pct + '%"></i></div>';
+
+  var m = countMissed();
+  var tabs = [['cards', 'Flashcards'], ['quiz', 'Quiz'], ['weak', 'Weak spots'], ['cheat', 'Cheat sheet']];
+  document.getElementById('tabs').innerHTML = tabs.map(function (t) {
+    var extra = (t[0] === 'weak' && (m[0] + m[1]) > 0) ? '<span class="n">' + (m[0] + m[1]) + '</span>' : '';
+    return '<button class="tab" role="tab" data-a="tab" data-v="' + t[0] + '" aria-selected="' + (st.tab === t[0]) + '">' + t[1] + extra + '</button>';
   }).join('');
 
-  const tips = TIPS.map(t => '<div class="tip-card"><b>' + t.t + '</b>' + t.d + '</div>').join('');
-
-  const shelves = BOOKS.map(g => {
-    const cards = g.items.map(b => {
-      const done = !!bookDone[b.title];
-      return '<div class="book-card ' + (done?'done':'') + '">' +
-        '<button class="book-check ' + (done?'checked':'') + '" data-book-toggle="' + b.title.replace(/"/g,'&quot;') + '" aria-label="Mark ' + b.title.replace(/"/g,'&quot;') + ' as finished">' + (done ? '&#10003;' : '') + '</button>' +
-        '<div class="book-body"><p class="title">' + b.title + '</p><p class="author">' + b.author + '</p><p class="hook">' + b.hook + '</p></div>' +
-        '</div>';
-    }).join('');
-    return '<div class="shelf-group"><h4>' + g.shelf + '</h4><div class="book-grid">' + cards + '</div></div>';
+  var chips = [['all', 'All chapters', CARDS.length]].concat([4, 5, 6, 7].map(function (n) {
+    return [String(n), 'Ch ' + n, CARDS.filter(function (c) { return c.ch === n; }).length];
+  }));
+  document.getElementById('filters').innerHTML = chips.map(function (c) {
+    var dot = c[0] === 'all' ? '' : '<span class="dot d' + c[0] + '"></span>';
+    return '<button class="chip" data-a="ch" data-v="' + c[0] + '" aria-pressed="' + (String(st.ch) === c[0]) + '">' + dot + c[1] + ' <small>' + c[2] + '</small></button>';
   }).join('');
-
-  const finished = Object.values(bookDone).filter(Boolean).length;
-
-  return '<h2 class="sr-only">Trailblazers, a 4th grade learning hub covering English, math, science, and social studies</h2>' +
-    '<div class="map-intro"><h2>Pick your trail</h2><p>Four regions to explore. Each one has a trail of short lessons and quick challenges. Complete a stop to earn your badge on the map.</p></div>' +
-    '<div class="region-grid">' + cards + '</div>' +
-    '<div class="tips"><h3>Basecamp tips</h3><div class="tips-grid">' + tips + '</div></div>' +
-    '<div class="reading"><div class="reading-head"><h3>Reading shelf</h3><span>' + finished + ' / ' + bookCount() + ' finished</span></div>' +
-    '<p class="lead">These run a bit above typical 4th grade level on purpose — good next reaches for a kid who\'s already ahead on reading. A few (Wonder, Number the Stars) touch on heavier real-world topics worth a quick preview if that matters to you.</p>' +
-    shelves + '</div>';
 }
 
-function renderSubject(){
-  const s = SUBJECTS.find(x => x.id === state.subjectId);
-  const rows = s.stops.map((stop,i) => {
-    const done = progress[s.id][i];
-    return '<div class="stop-row">' +
-      '<div class="stop-node ' + (done?'done':'') + '">' + (done ? '&#10003;' : (i+1)) + '</div>' +
-      '<button class="stop-body" data-go-stop="' + i + '"><h4>' + stop.title + '</h4><p>' + stop.blurb.slice(0,70) + '&hellip;</p></button>' +
-      '<span class="stop-status ' + (done?'done':'') + '">' + (done ? 'Complete' : 'Start') + '</span>' +
-      '</div>';
-  }).join('');
+function cardsView() {
+  var modes = [['all', 'All'], ['unknown', 'Not known yet'], ['miss', 'Missed']];
+  var bar = '<div class="toolbar"><div class="seg" role="group" aria-label="Deck">' + modes.map(function (m) {
+    return '<button data-a="mode" data-v="' + m[0] + '" aria-pressed="' + (st.mode === m[0]) + '">' + m[1] + '</button>';
+  }).join('') + '</div><div class="row-btns"><span class="count">' + (st.deck.length ? Math.min(st.i + 1, st.deck.length) + ' of ' + st.deck.length : '0 cards') + '</span>' +
+    '<button class="btn small" data-a="shuf" aria-pressed="' + st.shuf + '">Shuffle: ' + (st.shuf ? 'on' : 'off') + '</button></div></div>';
 
-  return '<button class="back-btn" data-go-map="1">&larr; Back to map</button>' +
-    '<div class="subject-head">' +
-      '<span class="icon-badge" style="background:var(--' + s.color + ')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none">' + s.icon + '</svg></span>' +
-      '<div><h2>' + s.name + '</h2><p>' + s.subtitle + ' &middot; ' + progress[s.id].filter(Boolean).length + ' of ' + s.stops.length + ' stops complete</p></div>' +
-    '</div>' +
-    '<div class="trail"><div class="trail-line"></div>' + rows + '</div>';
-}
-
-function renderStop(){
-  const s = SUBJECTS.find(x => x.id === state.subjectId);
-  const stop = s.stops[state.stopIndex];
-
-  if(state.qIndex === -1){
-    return '<button class="back-btn" data-go-subject="' + s.id + '">&larr; Back to ' + s.name + '</button>' +
-      '<div class="lesson-box"><h4>' + stop.title + '</h4><p class="blurb">' + stop.blurb + '</p>' +
-      '<button class="start-quiz" style="background:var(--' + s.color + ')" data-start-quiz="1">Start challenge (' + stop.questions.length + ' questions)</button></div>';
+  if (!st.deck.length) {
+    return bar + '<div class="panel"><h2>No cards in this deck</h2><p>' + (st.mode === 'miss' ? 'You have not missed any cards in this chapter selection. Switch to All to keep studying.' : 'Every card in this selection is marked known. Switch to All to review them again.') + '</p><button class="btn primary" data-a="mode" data-v="all">Show all cards</button></div>';
   }
-
-  if(state.qIndex >= stop.questions.length){
-    const pct = Math.round((state.correctCount / stop.questions.length) * 100);
-    progress[s.id][state.stopIndex] = true;
-    return '<button class="back-btn" data-go-subject="' + s.id + '">&larr; Back to ' + s.name + '</button>' +
-      '<div class="lesson-box summary">' +
-      '<div style="font-size:13px;color:var(--ink-soft);font-weight:800;text-transform:uppercase;letter-spacing:.5px;">Stop complete</div>' +
-      '<div class="score">' + state.correctCount + ' / ' + stop.questions.length + '</div>' +
-      '<p>' + (pct === 100 ? "Perfect run through " + stop.title + "!" : pct >= 60 ? "Nice work on " + stop.title + "." : "Good try — revisit " + stop.title + " anytime.") + '</p>' +
-      '<div class="summary-actions">' +
-        '<button class="btn-outline" data-go-stop="' + state.stopIndex + '" data-retry="1">Try again</button>' +
-        '<button class="next-btn" style="background:var(--' + s.color + ')" data-go-subject="' + s.id + '">Back to trail</button>' +
-      '</div></div>';
+  if (st.i >= st.deck.length) {
+    var g = 0, mm = 0;
+    st.deck.forEach(function (id) { var s = store.cards[id]; if (s === 'got') g++; else if (s === 'miss') mm++; });
+    return bar + '<div class="panel"><h2>Deck finished</h2><p>' + g + ' known, ' + mm + ' missed out of ' + st.deck.length + '. Missed cards collect under Weak spots.</p><div class="row-btns"><button class="btn primary" data-a="restart">Go again</button>' +
+      (mm ? '<button class="btn" data-a="mode" data-v="miss">Drill missed only</button>' : '') + '</div></div>';
   }
-
-  const q = stop.questions[state.qIndex];
-  const choicesHtml = q.choices.map((c,i) => {
-    let cls = 'choice';
-    if(state.locked){
-      if(i === q.answer) cls += ' correct';
-      else if(i === state.picked) cls += ' wrong';
-    }
-    return '<button class="' + cls + '" ' + (state.locked ? 'disabled' : '') + ' data-pick="' + i + '">' + c + '</button>';
-  }).join('');
-
-  let feedback = '';
-  if(state.locked){
-    const isRight = state.picked === q.answer;
-    feedback = '<div class="feedback ' + (isRight ? 'good' : 'bad') + '">' + (isRight ? 'Correct! ' : 'Not quite. ') + q.explain + '</div>' +
-      '<button class="next-btn" style="background:var(--' + s.color + ')" data-next="1">' + (state.qIndex+1 < stop.questions.length ? 'Next question' : 'See results') + '</button>';
-  }
-
-  return '<button class="back-btn" data-go-subject="' + s.id + '">&larr; Back to ' + s.name + '</button>' +
-    '<div class="lesson-box">' +
-    '<div class="qcount">' + stop.title + ' &middot; Question ' + (state.qIndex+1) + ' of ' + stop.questions.length + '</div>' +
-    '<p class="qtext">' + q.q + '</p>' +
-    '<div class="choices">' + choicesHtml + '</div>' +
-    feedback +
-    '</div>';
+  var c = CARDS[st.deck[st.i]];
+  var s = store.cards[c.id];
+  var pill = '<span class="pill ' + (s || '') + '">' + (s === 'got' ? 'Known' : s === 'miss' ? 'Missed' : 'New') + '</span>';
+  return bar +
+    '<button class="flip' + (st.flipped ? ' is-flipped' : '') + '" data-a="flip" aria-label="Flip card"><span class="inner">' +
+    '<span class="face front"><span class="top">' + tagHtml(c.ch) + pill + '</span><span class="q">' + c.q + '</span><span class="hint">Tap or press Space to reveal the answer</span></span>' +
+    '<span class="face back"><span class="top">' + tagHtml(c.ch) + pill + '</span><span class="a">' + c.a + '</span><span class="hint">Did you get it right before flipping?</span></span>' +
+    '</span></button>' +
+    '<div class="actions"><button class="btn small" data-a="prev"' + (st.i === 0 ? ' disabled' : '') + '>Back</button><button class="btn bad" data-a="miss">Missed it</button><button class="btn good" data-a="got">Got it</button></div>' +
+    '<div class="keys">Space flips · Left arrow missed · Right arrow got it</div>';
 }
 
-function bindEvents(){
-  document.querySelectorAll('[data-go-subject]').forEach(el => el.onclick = () => {
-    state.view = 'subject'; state.subjectId = el.getAttribute('data-go-subject'); render();
-  });
-  document.querySelectorAll('[data-go-map]').forEach(el => el.onclick = () => {
-    state.view = 'map'; render();
-  });
-  document.querySelectorAll('[data-go-stop]').forEach(el => el.onclick = () => {
-    state.view = 'stop'; state.stopIndex = parseInt(el.getAttribute('data-go-stop'),10);
-    state.qIndex = -1; state.correctCount = 0; state.locked = false; state.picked = null; render();
-  });
-  const startQuizBtn = document.querySelector('[data-start-quiz]');
-  if(startQuizBtn) startQuizBtn.onclick = () => { state.qIndex = 0; state.locked = false; render(); };
-  document.querySelectorAll('[data-pick]').forEach(el => el.onclick = () => {
-    if(state.locked) return;
-    state.picked = parseInt(el.getAttribute('data-pick'),10);
-    state.locked = true;
-    const s = SUBJECTS.find(x => x.id === state.subjectId);
-    const q = s.stops[state.stopIndex].questions[state.qIndex];
-    if(state.picked === q.answer) state.correctCount++;
+function quizView() {
+  var q = st.quiz;
+  var pool = QS.filter(inCh);
+  if (q.phase === 'setup') {
+    var sizes = [10, 20, pool.length].filter(function (v, i, a) { return v <= pool.length && a.indexOf(v) === i; });
+    var miss = pool.filter(function (x) { return store.qmiss[x.id]; }).length;
+    return '<div class="panel"><h2>Multiple choice quiz</h2><p>' + pool.length + ' questions in this selection. Wrong answers go to Weak spots, and answering them right later clears them.</p>' +
+      '<div class="seg" role="group" aria-label="Number of questions" style="margin-bottom:16px">' + sizes.map(function (n) {
+        return '<button data-a="qn" data-v="' + n + '" aria-pressed="' + (Math.min(q.n, pool.length) === n) + '">' + (n === pool.length ? 'All ' + n : n) + '</button>';
+      }).join('') + '</div><div class="row-btns"><button class="btn primary" data-a="qstart">Start quiz</button>' +
+      (miss ? '<button class="btn" data-a="quizMissed">Only my ' + miss + ' missed</button>' : '') + '</div></div>';
+  }
+  if (q.phase === 'done') {
+    var pct = Math.round(q.score / q.list.length * 100);
+    var msg = pct >= 90 ? 'Strong. Keep the misses in view and you are set.' : pct >= 70 ? 'Solid base. Go through the misses below.' : 'Use the flashcards on the chapters you missed, then retry.';
+    return '<div class="panel"><div class="eyebrow">Result</div><div class="big">' + q.score + ' / ' + q.list.length + '</div><p style="margin-top:8px">' + pct + ' percent. ' + msg + '</p><div class="row-btns" style="margin-bottom:' + (q.missed.length ? '22px' : '0') + '">' +
+      (q.missed.length ? '<button class="btn primary" data-a="qretry">Retry the ' + q.missed.length + ' missed</button>' : '') + '<button class="btn" data-a="qnew">New round</button></div>' +
+      (q.missed.length ? '<h3 class="sec">Review what you missed</h3><ul class="list">' + q.missed.map(function (id) { var x = QS[id]; return '<li>' + tagHtml(x.ch) + '<div class="lq">' + x.q + '</div><div class="la">' + x.o[x.ans] + '. ' + x.why + '</div></li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
+  var x = QS[q.list[q.i]];
+  var answered = q.picked !== null;
+  var letters = ['A', 'B', 'C', 'D'];
+  var opts = q.order.map(function (oi, pos) {
+    var cls = 'opt';
+    if (answered) { if (oi === x.ans) cls += ' right'; else if (oi === q.picked) cls += ' wrong'; else cls += ' dim'; }
+    return '<button class="' + cls + '" data-a="pick" data-v="' + oi + '"' + (answered ? ' disabled' : '') + '><span class="l">' + letters[pos] + '</span><span>' + x.o[oi] + '</span></button>';
+  }).join('');
+  var feed = '';
+  if (answered) {
+    var ok = q.picked === x.ans;
+    feed = '<div class="feed"><b class="' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Correct.' : 'Not quite.') + '</b><p>' + (ok ? '' : 'Answer: ' + x.o[x.ans] + '. ') + x.why + '</p></div>' +
+      '<div class="row-btns" style="margin-top:16px"><button class="btn primary" data-a="qnext">' + (q.i + 1 >= q.list.length ? 'See results' : 'Next question') + '</button></div>';
+  }
+  return '<div class="toolbar"><span class="count">Question ' + (q.i + 1) + ' of ' + q.list.length + '</span><span class="count">Score ' + q.score + '</span></div>' +
+    '<div class="bar" style="margin:0 0 14px"><i style="width:' + Math.round(q.i / q.list.length * 100) + '%;background:var(--accent)"></i></div>' +
+    '<div class="qcard">' + tagHtml(x.ch) + '<div class="qt">' + x.q + '</div><div class="opts">' + opts + '</div>' + feed + '</div>';
+}
+
+function weakView() {
+  var cm = CARDS.filter(inCh).filter(function (c) { return store.cards[c.id] === 'miss'; });
+  var qm = QS.filter(inCh).filter(function (x) { return store.qmiss[x.id]; });
+  if (!cm.length && !qm.length) {
+    return '<div class="panel"><h2>Nothing missed yet</h2><p>Flashcards you mark Missed it and quiz questions you get wrong collect here, with the answers, so you can go straight at your gaps.</p><div class="row-btns"><button class="btn primary" data-a="tab" data-v="cards">Start flashcards</button><button class="btn" data-a="tab" data-v="quiz">Take a quiz</button></div></div>';
+  }
+  var h = '<div class="row-btns" style="margin-bottom:22px">' +
+    (cm.length ? '<button class="btn primary" data-a="drillCards">Drill ' + cm.length + ' missed cards</button>' : '') +
+    (qm.length ? '<button class="btn" data-a="quizMissed">Quiz me on ' + qm.length + ' missed</button>' : '') +
+    '<button class="btn small" data-a="clearWeak">Clear list</button></div>';
+  if (cm.length) h += '<h3 class="sec">Flashcards you missed</h3><ul class="list">' + cm.map(function (c) { return '<li>' + tagHtml(c.ch) + '<div class="lq">' + c.q + '</div><div class="la">' + c.a + '</div></li>'; }).join('') + '</ul>';
+  if (qm.length) h += '<h3 class="sec">Quiz questions you missed</h3><ul class="list">' + qm.map(function (x) { return '<li>' + tagHtml(x.ch) + '<div class="lq">' + x.q + '</div><div class="la">' + x.o[x.ans] + '. ' + x.why + '</div></li>'; }).join('') + '</ul>';
+  return h;
+}
+
+function cheatView() {
+  return '<h3 class="sec">The two equations</h3><div class="eq">' +
+    '<div><span>Cellular respiration (mitochondria)</span>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + ATP</div>' +
+    '<div><span>Photosynthesis (chloroplast)</span>6 CO<sub>2</sub> + 6 H<sub>2</sub>O + light → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></div></div>' +
+    '<h3 class="sec">Transport rules</h3><div class="tw"><table><thead><tr><th>Type</th><th>ATP</th><th>Gradient</th><th>Protein</th><th>Against gradient</th></tr></thead><tbody>' +
+    '<tr><td>Diffusion</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>' +
+    '<tr><td>Osmosis</td><td>No</td><td>Yes</td><td>Optional</td><td>No</td></tr>' +
+    '<tr><td>Facilitated diffusion</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td></tr>' +
+    '<tr><td>Active transport</td><td>Yes</td><td>Works against it</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>' +
+    '<h3 class="sec">Tonicity</h3><div class="tw"><table><thead><tr><th>Solution</th><th>Animal cell</th><th>Plant cell</th></tr></thead><tbody>' +
+    '<tr><td>Isotonic</td><td>Normal (preferred)</td><td>Flaccid</td></tr>' +
+    '<tr><td>Hypertonic</td><td>Shrivels</td><td>Plasmolysis</td></tr>' +
+    '<tr><td>Hypotonic</td><td>Swells, may burst</td><td>Turgid (preferred)</td></tr></tbody></table></div>' +
+    '<h3 class="sec">Light reactions vs Calvin cycle</h3><div class="tw"><table><thead><tr><th></th><th>Light reactions</th><th>Calvin cycle</th></tr></thead><tbody>' +
+    '<tr><td>Where</td><td>Thylakoid membranes</td><td>Stroma</td></tr>' +
+    '<tr><td>In</td><td>Light, H<sub>2</sub>O, ADP, NADP+</td><td>CO<sub>2</sub>, ATP, NADPH</td></tr>' +
+    '<tr><td>Out</td><td>ATP, NADPH, O<sub>2</sub></td><td>Glucose (via G3P), ADP, NADP+</td></tr></tbody></table></div>' +
+    '<h3 class="sec">Mnemonics</h3><div class="mn">' + [
+      ['Cell theory', 'Made of, Made by, Made from'],
+      ['Secretory path', 'Rich Guys Value Paychecks: Rough ER, Golgi, Vesicle, Plasma membrane'],
+      ['ER types', 'Rough = Ribosomes = Proteins. Smooth = Slick lipids, Steroids, Sweeps toxins.'],
+      ['Flagella vs cilia', 'F = Few and Far. C = Crowds and Close.'],
+      ['Osmosis', 'Water follows salt'],
+      ['Tonicity', 'Hyper = shriveled raisin. Hypo = Hippo, swollen.'],
+      ['Energy', 'EXergonic energy EXits. ENdergonic energy ENters.'],
+      ['Redox', 'OIL RIG: Oxidation Is Loss, Reduction Is Gain'],
+      ['Respiration stages', 'Giant Cats Eat: Glycolysis, Citric acid cycle, Electron transport chain'],
+      ['Photosynthesis locations', 'Light in Thylakoid, Sugar in Stroma'],
+      ['Photosystems', 'II comes before I'],
+      ['Calvin cycle', 'Cool Rabbits Run Rapidly: Carbon fixation, Reduction, Release, Regeneration']
+    ].map(function (m) { return '<div><b>' + m[0] + '</b>' + m[1] + '</div>'; }).join('') + '</div>';
+}
+
+function render() {
+  chromeHtml();
+  var v = st.tab === 'cards' ? cardsView() : st.tab === 'quiz' ? quizView() : st.tab === 'weak' ? weakView() : cheatView();
+  document.getElementById('view').innerHTML = v;
+  document.getElementById('filters').hidden = st.tab === 'cheat';
+}
+
+function setQuestion() { st.quiz.order = shuffle([0, 1, 2, 3]); st.quiz.picked = null; }
+function startQuiz(ids, n) {
+  var q = st.quiz;
+  q.list = shuffle(ids).slice(0, n || ids.length);
+  q.i = 0; q.score = 0; q.missed = []; q.phase = 'run';
+  setQuestion();
+}
+
+function advanceCard(status) {
+  var c = CARDS[st.deck[st.i]];
+  if (status) { store.cards[c.id] = status; save(); }
+  st.i++; st.flipped = false; render();
+}
+
+var H = {
+  tab: function (v) { st.tab = v; render(); },
+  ch: function (v) { st.ch = v; rebuildDeck(); st.quiz.phase = 'setup'; render(); },
+  mode: function (v) { st.mode = v; if (st.tab !== 'cards') st.tab = 'cards'; rebuildDeck(); render(); },
+  shuf: function () { st.shuf = !st.shuf; rebuildDeck(); render(); },
+  restart: function () { rebuildDeck(); render(); },
+  flip: function () {
+    st.flipped = !st.flipped;
+    var el = document.querySelector('.flip');
+    if (el) el.classList.toggle('is-flipped', st.flipped);
+  },
+  got: function () { advanceCard('got'); },
+  miss: function () { advanceCard('miss'); },
+  prev: function () { if (st.i > 0) { st.i--; st.flipped = false; render(); } },
+  qn: function (v) { st.quiz.n = Number(v); render(); },
+  qstart: function () { var ids = QS.filter(inCh).map(function (x) { return x.id; }); startQuiz(ids, st.quiz.n); render(); },
+  quizMissed: function () {
+    var ids = QS.filter(inCh).filter(function (x) { return store.qmiss[x.id]; }).map(function (x) { return x.id; });
+    if (!ids.length) { st.tab = 'quiz'; st.quiz.phase = 'setup'; render(); return; }
+    st.tab = 'quiz'; startQuiz(ids); render();
+  },
+  pick: function (v) {
+    var q = st.quiz; if (q.picked !== null) return;
+    var x = QS[q.list[q.i]]; q.picked = Number(v);
+    if (q.picked === x.ans) { q.score++; delete store.qmiss[x.id]; }
+    else { store.qmiss[x.id] = 1; q.missed.push(x.id); }
+    store.qseen[x.id] = 1; save(); render();
+  },
+  qnext: function () {
+    var q = st.quiz; q.i++;
+    if (q.i >= q.list.length) q.phase = 'done'; else setQuestion();
     render();
-  });
-  const nextBtn = document.querySelector('[data-next]');
-  if(nextBtn) nextBtn.onclick = () => { state.qIndex++; state.locked = false; state.picked = null; render(); };
-  document.querySelectorAll('[data-book-toggle]').forEach(el => el.onclick = () => {
-    const key = el.getAttribute('data-book-toggle');
-    bookDone[key] = !bookDone[key];
-    render();
-  });
-}
+  },
+  qretry: function () { var ids = st.quiz.missed.slice(); startQuiz(ids); render(); },
+  qnew: function () { st.quiz.phase = 'setup'; render(); },
+  drillCards: function () { st.tab = 'cards'; st.mode = 'miss'; rebuildDeck(); render(); },
+  clearWeak: function () {
+    CARDS.filter(inCh).forEach(function (c) { if (store.cards[c.id] === 'miss') delete store.cards[c.id]; });
+    QS.filter(inCh).forEach(function (x) { delete store.qmiss[x.id]; });
+    save(); rebuildDeck(); render();
+  }
+};
 
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-a]');
+  if (!b || b.disabled) return;
+  var f = H[b.dataset.a]; if (f) f(b.dataset.v);
+});
+
+document.addEventListener('keydown', function (e) {
+  if (st.tab !== 'cards' || !st.deck.length || st.i >= st.deck.length) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); H.got(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); H.miss(); }
+  else if (e.key === ' ' && !e.target.closest('button, a, input, select, textarea')) { e.preventDefault(); H.flip(); }
+});
+
+rebuildDeck();
 render();
 </script>
-</body>
-</html>
+
+</body></html>
