@@ -242,7 +242,10 @@ var CARDS_RAW = [
 [7,"What do stomata do?","They are leaf pores that let CO<sub>2</sub> in and O<sub>2</sub> and water vapor out."],
 [7,"What is the stroma?","The thick fluid inside the chloroplast, outside the thylakoids. The Calvin cycle runs here."],
 [7,"Identify the chloroplast parts: thylakoid, grana, chlorophyll location.","Thylakoid: flattened membrane sac.<br>Grana: stacks of thylakoids.<br>Chlorophyll: embedded in the thylakoid membranes.<br>The chloroplast has a double membrane around it, with the stroma inside."],
-[7,"Where does the oxygen released by photosynthesis come from?","From splitting water, not from CO<sub>2</sub>."]
+[7,"Where does the oxygen released by photosynthesis come from?","From splitting water, not from CO<sub>2</sub>."],
+[4,"Compare bacteria, plant, and animal cells.","<b>All three:</b> plasma membrane, cytoplasm, ribosomes, DNA.<br><b>Bacteria:</b> no nucleus (nucleoid), no membrane bound organelles, cell wall, smallest.<br><b>Plant:</b> nucleus, mitochondria, chloroplasts, central vacuole, cellulose wall.<br><b>Animal:</b> nucleus, mitochondria, lysosomes, no cell wall, no chloroplasts."],
+[6,"Similarities and differences: cellular respiration vs photosynthesis?","<b>Similar:</b> both use an electron transport chain, ATP synthase, an H+ gradient, redox reactions, and electron carriers. Both organelles have a double membrane and their own DNA.<br><b>Different:</b> respiration (mitochondria) breaks down glucose, uses O<sub>2</sub>, releases CO<sub>2</sub> and water, and makes ATP with NADH. Photosynthesis (chloroplast) builds glucose, uses CO<sub>2</sub> and water plus light, releases O<sub>2</sub>, and uses NADPH."],
+[7,"How does the Calvin cycle make glucose, and where do ADP and NADP+ come from?","CO<sub>2</sub> is fixed onto RuBP, ATP and NADPH reduce it to G3P, and two G3P join to make glucose. Spending the ATP and NADPH is what produces ADP and NADP+, which go back to the light reactions to be recharged."]
 ];
 
 /* [chapter, question, options, correct index, explanation] */
@@ -326,7 +329,7 @@ function rebuildDeck() {
     var s = store.cards[c.id];
     return st.mode === 'all' || (st.mode === 'unknown' && s !== 'got') || (st.mode === 'miss' && s === 'miss');
   }).map(function (c) { return c.id; });
-  if (st.shuf) ids = shuffle(ids);
+  if (st.shuf) ids = shuffle(ids); else ids.sort(function (a, b) { return CARDS[a].ch - CARDS[b].ch || a - b; });
   st.deck = ids; st.i = 0; st.flipped = false;
 }
 
@@ -444,6 +447,19 @@ function cheatView() {
   return '<h3 class="sec">The two equations</h3><div class="eq">' +
     '<div><span>Cellular respiration (mitochondria)</span>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + ATP</div>' +
     '<div><span>Photosynthesis (chloroplast)</span>6 CO<sub>2</sub> + 6 H<sub>2</sub>O + light → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></div></div>' +
+    '<h3 class="sec">Respiration vs photosynthesis</h3><div class="tw"><table><thead><tr><th></th><th>Respiration</th><th>Photosynthesis</th></tr></thead><tbody>' +
+    '<tr><td>Organelle</td><td>Mitochondrion</td><td>Chloroplast</td></tr>' +
+    '<tr><td>Glucose</td><td>Broken down</td><td>Built</td></tr>' +
+    '<tr><td>CO<sub>2</sub> and O<sub>2</sub></td><td>CO<sub>2</sub> released, O<sub>2</sub> used</td><td>CO<sub>2</sub> used, O<sub>2</sub> released</td></tr>' +
+    '<tr><td>Electron carrier</td><td>NADH</td><td>NADPH</td></tr>' +
+    '<tr><td>Shared</td><td colspan="2">Electron transport chain, ATP synthase, H+ gradient, redox, double membrane, own DNA</td></tr></tbody></table></div>' +
+    '<h3 class="sec">Bacteria vs plant vs animal cells</h3><div class="tw"><table><thead><tr><th></th><th>Bacteria</th><th>Plant</th><th>Animal</th></tr></thead><tbody>' +
+    '<tr><td>Nucleus</td><td>No (nucleoid)</td><td>Yes</td><td>Yes</td></tr>' +
+    '<tr><td>Cell wall</td><td>Yes</td><td>Yes (cellulose)</td><td>No</td></tr>' +
+    '<tr><td>Mitochondria</td><td>No</td><td>Yes</td><td>Yes</td></tr>' +
+    '<tr><td>Chloroplasts</td><td>No</td><td>Yes</td><td>No</td></tr>' +
+    '<tr><td>Central vacuole</td><td>No</td><td>Yes</td><td>No</td></tr>' +
+    '<tr><td>Lysosomes</td><td>No</td><td>Rare</td><td>Yes</td></tr></tbody></table></div>' +
     '<h3 class="sec">Transport rules</h3><div class="tw"><table><thead><tr><th>Type</th><th>ATP</th><th>Gradient</th><th>Protein</th><th>Against gradient</th></tr></thead><tbody>' +
     '<tr><td>Diffusion</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>' +
     '<tr><td>Osmosis</td><td>No</td><td>Yes</td><td>Optional</td><td>No</td></tr>' +
